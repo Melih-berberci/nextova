@@ -1,43 +1,45 @@
-import Image from "next/image";
+'use client';
+
+import { ChakraProvider, Box, Container, Heading, Text } from '@chakra-ui/react';
+import dynamic from 'next/dynamic';
+import Head from 'next/head';
+
+// Dynamically import your components to avoid SSR issues with Web3
+const DynamicHeader = dynamic(() => import('@/components/layout/Header'), { ssr: false });
+const DynamicFooter = dynamic(() => import('@/components/layout/Footer'), { ssr: false });
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <ChakraProvider>
+      <Head>
+        <title>Hackath - Blockchain Task Platform</title>
+        <meta name="description" content="Decentralized task platform with token staking and escrow" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+      <Box minH="100vh" display="flex" flexDirection="column" bg="gray.50">
+        <DynamicHeader />
+        
+        <Container maxW="container.xl" flex={1} py={8}>
+          <Heading as="h1" size="xl" mb={8} textAlign="center" color="blue.600">
+            Welcome to Hackath Platform
+          </Heading>
+          
+          <Box bg="white" p={8} rounded="lg" shadow="md">
+            <Text fontSize="lg" mb={4}>
+              Connect your wallet to get started with the Hackath platform.
+            </Text>
+            <Text>
+              This platform allows you to create and manage tasks, stake tokens, and interact with smart contracts.
+            </Text>
+          </Box>
+        </Container>
+        
+        <DynamicFooter />
+      </Box>
+    </ChakraProvider>
+  );
+}
             />
             Deploy now
           </a>
